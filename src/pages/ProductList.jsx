@@ -14,8 +14,8 @@ export default function ProductList() {
       <div className="plant-grid">{plants.filter(p => p.category === category.id).map(plant => {
         const added = addedIds.has(plant.id);
         return <article className="plant-card" key={plant.id}>
-          <div className="plant-photo"><img src={plant.image} alt={plant.name} loading="lazy"/></div>
-          <div className="plant-info"><div><h3>{plant.name}</h3><p>{plant.description}</p></div><strong>{formatPrice(plant.price)}</strong>
+          <div className="plant-photo"><img className="plant-thumbnail" src={plant.image} alt={plant.name} loading="lazy"/></div>
+          <div className="plant-info"><div><h3 className="plant-name">{plant.name}</h3><p>{plant.description}</p></div><strong className="plant-price">{formatPrice(plant.price)}</strong>
           <button className={added ? 'add-btn added' : 'add-btn'} disabled={added} onClick={() => dispatch(addToCart(plant))}>{added ? <><Check size={16}/> Agregada</> : <><Plus size={16}/> Agregar al carrito</>}</button></div>
         </article>;
       })}</div>
